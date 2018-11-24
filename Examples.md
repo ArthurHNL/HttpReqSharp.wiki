@@ -10,29 +10,29 @@ Thus, the URL for this request would be `https://postman-echo.com/get?foo=bar`.
 ```csharp
 
 public static void Main(string[] args)
-        {
-            var baseUrl = "https://postman-echo.com/get";
+{
+    var baseUrl = "https://postman-echo.com/get";
 
-            var parameterName = "foo";
-            var parameterValue = "bar";
+    var parameterName = "foo";
+    var parameterValue = "bar";
 
-            // Create request handler
-            var handler = new HttpRequestHandler();
+    // Create request handler
+    var handler = new HttpRequestHandler();
 
-            // Wrap parameter in a parameter object
-            var param = new HttpRequestParameter(parameterName, parameterValue);
+    // Wrap parameter in a parameter object
+    var param = new HttpRequestParameter(parameterName, parameterValue);
 
-            // Put the parameters in a list. But you can use anything that implements the IEnumerable interface.
-            var parameters = new List<IHttpRequestParameter>() { param };
+    // Put the parameters in a list. But you can use anything that implements the IEnumerable interface.
+    var parameters = new List<IHttpRequestParameter>() { param };
 
-            // Asynchronously make the request.
-            var resultTask = handler.SendHttpRequestAsync(baseUrl, parameters, null, HttpRequestType.GET);
+    // Asynchronously make the request.
+    var resultTask = handler.SendHttpRequestAsync(baseUrl, parameters, null, HttpRequestType.GET);
 
-            // Do something with the results
-            resultTask.ContinueWith(task => { Console.WriteLine(task.Result.ResponseBody); });
+    // Do something with the results
+    resultTask.ContinueWith(task => { Console.WriteLine(task.Result.ResponseBody); });
 
-            Console.ReadLine();
-        }
+    Console.ReadLine();
+}
 
 ```
 
