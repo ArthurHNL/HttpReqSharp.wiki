@@ -1,6 +1,6 @@
 # HttpReqSharp Examples
 
-This example contains a few examples on how to use HttpReqSharp
+This page contains a few examples on how to use HttpReqSharp
 
 ## GET Request Example
 
